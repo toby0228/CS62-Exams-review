@@ -146,3 +146,9 @@ F1 score is useful when you want to balance between precision and recall
 Remove missing data: Delete rows or column containing missing data, for example dataframe.dropna()
 
 Fill missing data: replace missing data with previous value, mean, median
+
+### Final Exam, all the topics covered before, plus security
+
+- **Buffer overflow**
+
+- **Cryptography**
