@@ -158,7 +158,27 @@ To understand how buffer overflow and stack frame
 We have to know:
 
 1. How memory works?
+
 See the C++ implementation: [memory.cpp](./final/memory.cpp)
+
+2. How stack frame works?
+
+```cpp
+void foo(){
+    int a = 10;
+    int b = 20;
+}
+
+int main(){
+    int x = 5;
+    foo();
+    int y = 15;
+
+    return 0;
+}
+```
+
+![stackframe](./final/stackframe.png)
 
 
 
