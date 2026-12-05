@@ -180,6 +180,16 @@ int main(){
 
 ![stackframe](./final/stackframe.png)
 
+The stack frame in general looks like:
 
+![stackframe2](./final/stackframe2.png)
+
+3. How buffer overflow happens?
+
+See the C++ implementation: [buffer_overflow.cpp](./final/buffer_overflow.cpp)
+
+Why is this happening?
+
+![buffer](./final/buffer.png)
 
 - **Cryptography**
