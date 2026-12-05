@@ -149,6 +149,17 @@ Fill missing data: replace missing data with previous value, mean, median
 
 ### Final Exam, all the topics covered before, plus security
 
-- **Buffer overflow**
+- **Buffer overflow & stack frame**
+
+Basic concept: Function calls create *stack frame*. Local variable including buffer can be stores inside stack frame. *Buffer overflow* happens when a program puts more data into a storgae place(buffer) then it can holds. So the extra data flows to nearby place and replace what was there.
+
+To understand how buffer overflow and stack frame
+
+We have to know:
+
+1. How memory works?
+See the C++ implementation: [memory.cpp](./final/memory.cpp)
+
+
 
 - **Cryptography**
