@@ -280,3 +280,258 @@ Example:
 
 Alice encrypted m with (e,n) that generated encrypted message c. Bod decrypted c with (d,n) that generate original message m
 
+- **Git (version control)**
+
+#### Git section
+
+working directory(current editing file ) --*git add*--> Staging area(changes prepared to commit) --*git commit*--> Local repo
+
+*Working directory example:*
+
+```cpp
+// hello.cpp
+#include <iostream>
+using namespace std;
+
+int main(){
+    cout << "Hello World" << endl; 
+}
+```
+
+If i change it to  cout << "hello" << endl, I am modifying working directory, saving the modified file **Does Not** create a git commit
+
+*Staging Area example:*
+
+```bash
+git add hello.cpp
+```
+
+This stage the current modified content of hello.cpp, stage is the preperation place for commit, and it is still not committed yet
+
+*Commit files*
+
+```bash
+git commit -m "update hello message"
+```
+
+This create a new commit from stage area, -m allows user to create a commit message
+
+#### Git Configuration
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "your-email@example.com"
+git config --global init.defaultBranch main
+```
+
+| Command Option | Meaning |
+|---|---|
+| --global | Apply the configuration to your user account |
+| user.name | Name recorded in commits |
+| user.email | email recorded in commits |
+| init.defaultBranch | name default branch for new repo |
+
+#### git add, git commit, git status, git log
+
+**git status:**
+
+```bash
+git status
+```
+
+This will shows things like: 
+
+```Plain text
+On branch main // what happens on main branch
+
+No commits yet
+
+Untracked files: // untrack means git has not yet started tracking this
+    hello.txt
+```
+
+**git add:**
+
+```bash
+git add hello.txt
+git status
+```
+
+```Plain text
+Changes to be committed:
+    new file: hello.txt // file is now on stage ready to commit
+```
+
+**git commit:**
+
+```bash
+git commit -m "first commit"
+git status
+```
+
+```Plain text
+On branch main
+nothing to commit, working tree clean // after commit, git see no non-ignored unstaged or staged change
+```
+
+If we modify file again
+
+```bash
+echo "Hello World2" > hello.txt
+git status
+```
+
+```Plain text
+Changes not staged for commit: // not staged means does not add, have to add befor commit
+    modified: hello.txt
+```
+
+**git log:**
+
+```bash
+git log
+```
+
+this displays the commit history, including commit IDs, authors, dates, and commit messages:
+
+```Plain text
+commit b7a829c... (HEAD -> main)
+Author: Your Name
+Date: ...
+
+    Second commit
+
+commit a1c672d...
+Author: Your Name
+Date: ...
+
+    First commit
+```
+
+#### git diff
+
+shows the different between staging area and current file
+
+```bash
+git diff
+```
+
+```Plain text
+diff --git a/hello.cpp b/hello.cpp
+
+--- a/hello.cpp
+
++++ b/hello.cpp
+- cout << "Hello World" << endl;
+
++ cout << "Hello World1" << endl;
+```
+
+#### .gitignore
+
+``` gitignore
+myclass.h
+*.txt
+
+# comments
+```
+
+| Rule | Meaning |
+|---|---|
+| myclass.h | ignore file name myclass.h |
+| *.txt | ignore files name ending with.txt |
+| #comment | use for comment, not an ignore rule |
+
+#### Branch
+
+Another version of code, can be merge to main
+
+**Create a branch:**
+
+```bash
+git branch newbranch
+```
+
+**view all branch:**
+
+```bash
+git branch
+```
+
+**switch between branches:**
+
+```bash
+git switch mybranch // swith to my branch
+```
+
+or
+
+```bash
+git checkout mybranch // swith to my branch
+```
+
+#### merging
+
+Merging combines changes from another branch into the branch you currently have checked out
+
+For example
+
+```bash
+git switch main
+git merge mybranch
+```
+
+git merge mybranch merges mybranch into the branch you are currently working on, main in this case
+
+#### merge conflicts -> IMPORTANT
+
+Same line were modified differently in the same file on different branch, when they merge together, it will create merge conflict.
+
+For example if main looks like:
+
+```cpp
+// hello.cpp
+#include <iostream>
+using namespace std;
+
+int main(){
+    cout << "Hello World1" << endl; 
+}
+```
+
+mybranch looks like:
+```cpp
+// hello.cpp
+#include <iostream>
+using namespace std;
+
+int main(){
+    cout << "Hello World2" << endl; 
+}
+```
+
+If we use comment:
+
+```bash
+git switch main
+git merge mybranch
+```
+
+We will recieve error like :
+
+```Plain text
+Auto-merging hello.txt
+CONFLICT (content): Merge conflict in hello.txt
+Automatic merge failed; fix conflicts and then
+commit the result.
+```
+
+To understand conflict maker, we can do
+
+```bash
+cat hello.cpp
+```
+
+cat comment will shows the context in file, in this case it will shows different
+
+To resolve conflict, we can either keep main, keep branch, keep both, create combine message
