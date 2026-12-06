@@ -147,7 +147,7 @@ Remove missing data: Delete rows or column containing missing data, for example 
 
 Fill missing data: replace missing data with previous value, mean, median
 
-### Final Exam, all the topics covered before, plus security
+### Final Exam, all the topics covered before, plus security, Git, Debugging
 
 - **Buffer overflow & stack frame**
 
@@ -190,5 +190,20 @@ See the C++ implementation: [buffer_overflow.cpp](./final/buffer_overflow.cpp)
 Why is this happening?
 
 ![buffer](./final/buffer.png)
+
+#### How do defense buffer overflow?
+
+Check the length of input
+
+```cpp
+char buffer[8];
+
+if(strlen(input) < sizeof(buffer)){ // note: < not <=
+    strcpy(buffer, input);
+}
+else{
+    cout << "Input is too long";
+}
+```
 
 - **Cryptography**
