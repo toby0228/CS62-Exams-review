@@ -1,6 +1,6 @@
 # CSCI 62 Exam Review
 
-This repository contains materials for reviewing exams in **CSCI 62**.
+This repository contains materials for reviewing exams in **CSCI 62** in Santa Clara University.
 
 ## Topics
 
