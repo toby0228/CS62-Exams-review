@@ -520,8 +520,8 @@ git merge mybranch
 We will recieve error like :
 
 ```Plain text
-Auto-merging hello.txt
-CONFLICT (content): Merge conflict in hello.txt
+Auto-merging hello.cpp
+CONFLICT (content): Merge conflict in hello.cpp
 Automatic merge failed; fix conflicts and then
 commit the result.
 ```
@@ -532,6 +532,13 @@ To understand conflict maker, we can do
 cat hello.cpp
 ```
 
-cat comment will shows the context in file, in this case it will shows different
+Git inserts conflict markers showing both versions:
+```cpp
+<<<<<<< HEAD
+    cout << "Hello World1" << endl;
+=======
+    cout << "Hello World2" << endl;
+>>>>>>> mybranch
+```
 
 To resolve conflict, we can either keep main, keep branch, keep both, create combine message
