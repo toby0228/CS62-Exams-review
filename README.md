@@ -532,13 +532,8 @@ To understand conflict maker, we can do
 cat hello.cpp
 ```
 
-Git inserts conflict markers showing both versions:
-```cpp
-<<<<<<< HEAD
-    cout << "Hello World1" << endl;
-=======
-    cout << "Hello World2" << endl;
->>>>>>> mybranch
-```
+cat comment will shows the context in file, in this case it will shows different
+
+![merge](./final/merge.png)
 
 To resolve conflict, we can either keep main, keep branch, keep both, create combine message
