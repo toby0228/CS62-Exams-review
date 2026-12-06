@@ -207,3 +207,32 @@ else{
 ```
 
 - **Cryptography**
+
+Basic concept: a study of techniques to protect information. Sender use a key to encrypt a message and send it to reciever. Reciever will use another key to decrypt it.
+
+#### Caesar Chiper
+
+One of the simplest encryption methods. It workds by shift all the letter key a fixed number(this number is key in this case) of position in the alphabet.
+
+For example if key is 3
+
+![caesar](./final/caesar.png)
+
+To decrypt it, just shift all the letter 3 back in the position of alphabet, for exmaple, def --> abc
+
+#### One time pad
+
+Similar to Caesar Chiper, but instead of shifting every letter in same amout, it uses different key for all letters
+
+![pad](./final/pad.png)
+
+#### Symmetirc and asymmetric encryption
+
+|  | Symmetric | Asymmetric |
+|---|---|---|
+| # of keys | One shared secret key | Public and private key |
+| encryption | use shared key | Recipient's public key |
+| decryption | use shared key | Recipient's private key |
+| key distribution | key *MUST* be securely shared | Public key can be distributed openly |
+| Speed | Faster to decrypt and encrypt | Slower to decrypt and encrypt |
+| Examples | One Time Pads, Caesar | RSA |
