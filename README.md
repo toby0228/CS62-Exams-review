@@ -236,3 +236,47 @@ Similar to Caesar Chiper, but instead of shifting every letter in same amout, it
 | key distribution | key *MUST* be securely shared | Public key can be distributed openly |
 | Speed | Faster to decrypt and encrypt | Slower to decrypt and encrypt |
 | Examples | One Time Pads, Caesar | RSA |
+
+#### Public key encryption
+
+Example:
+
+Bob's public key:  Available to everyone, Bob's private key: Known only by Bob
+
+If Alice wants to send Bob a confidential message, she obtains Bob's public key and uses it to encrypt the message. Bob then uses his own private key to decrypt it. Even Alice in this case cannot decrypt the message using Bob's public key.
+
+#### RSA encryption Rivest-SHamir-Adleman
+
+Important variables in RSA
+| Variables | Meaning |
+|---|---|
+| p | First large prime number |
+| q | second large prime number |
+| n | product of p and 1 |
+| Euler's totient φ(n) | (p-1)(q-1) |
+| e | public encryption exponent |
+| d | private decryption exponent |
+| m | orginal message represented as number |
+| c | encrypted message represented as number |
+
+Public key(e,n) Private key(d,n)
+
+For solving exam questions RSA
+1. Choose too large prime number p and q. Prime # is important because RSA relies on the fact that multiplying two large prime # is relatively easy, but finding those original prime # from their product is extremely difficult. The larger this prime number is, the harder to factor it.
+2. Multiply p and q to generate n
+3. Calculate φ(n)
+4. Choose suitable public exponent e 
+5. Find private exponent d
+
+Encryption of RSA
+
+*c = m^e mod n*
+
+Decryption
+
+*m = c^d mod n*
+
+Example:
+
+Alice encrypted m with (e,n) that generated encrypted message c. Bod decrypted c with (d,n) that generate original message m
+
