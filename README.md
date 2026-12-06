@@ -156,12 +156,11 @@ Basic concept: Function calls create *stack frame*. Local variable including buf
 To understand how buffer overflow and stack frame
 
 We have to know:
-
-1. How memory works?
+#### How memory works?
 
 See the C++ implementation: [memory.cpp](./final/memory.cpp)
 
-2. How stack frame works?
+#### How stack frame works?
 
 ```cpp
 void foo(){
@@ -184,7 +183,7 @@ The stack frame in general looks like:
 
 ![stackframe2](./final/stackframe2.png)
 
-3. How buffer overflow happens?
+#### How buffer overflow happens?
 
 See the C++ implementation: [buffer_overflow.cpp](./final/buffer_overflow.cpp)
 
