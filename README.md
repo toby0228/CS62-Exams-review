@@ -822,3 +822,28 @@ frame #2: 0x000000018ff504e4 dyld`start + 6992
 ```
 
 It shows the active stack frames, from the innermost function (frame #0) to its callers. Frame numbers describe call order, not numerical memory-address order.
+
+The stackframe practice problem:
+
+Assume that foo1 is called from main with a pointer to “Hello.” Draw the stack frames for the calls foo1 and foo2, specifying types and/or values where possible, and where frame pointers are stored specify the function whose frame pointer is stored there.
+Will there be buffer overflow during this execution? If so, how would you expect the buffer overflow to impact execution?
+
+```cpp
+void foo2(char* str){
+    char buff[4];
+    strcpy(buff, str);
+    // ...
+}
+
+void foo1(char* str, int x){
+    int count=x+5;
+    char buff[8];
+    strcpy(buff, str);
+    foo2(buff);
+    //...
+}
+```
+
+Solution:
+
+![stack](./final/stack.png)
